@@ -114,7 +114,7 @@ fun rememberArtworkPalette(
     // front of a surface that could already be right.
     val knownUpFront = remember(imageUrl) { decoded != null }
 
-    val target = seed?.toPalette(dark) ?: ArtworkPalette(
+    val neutral = ArtworkPalette(
         background = scheme.background,
         wash = scheme.background,
         elevated = scheme.surfaceVariant,
@@ -123,6 +123,7 @@ fun rememberArtworkPalette(
         onBackgroundVariant = scheme.onSurfaceVariant,
         divider = scheme.outline,
     )
+    val target = if (ARTWORK_TINTED_PAGES) seed?.toPalette(dark) ?: neutral else neutral
 
     val spec: AnimationSpec<Color> = if (reduceAnimation || knownUpFront) {
         snap()
@@ -189,6 +190,7 @@ private val seedCache = object : LinkedHashMap<String, Seed>(0, 0.75f, true) {
 private const val SEED_CACHE_ENTRIES = 128
 
 private const val PALETTE_PX = 128
+private const val ARTWORK_TINTED_PAGES = false
 
 /** Short: this is a surface settling into its colour, not an effect in itself. */
 private const val TINT_FADE_MS = 260
